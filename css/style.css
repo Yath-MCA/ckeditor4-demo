@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+.page { max-width: 760px; margin: 32px auto; padding: 0 16px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.muted { color: #64748b; }
+.small { font-size: 12px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-top: 16px; }
+.aff-view { padding: 10px 12px; border: 1px dashed #cbd5e1; border-radius: 6px; margin-bottom: 12px; min-height: 40px; }
+.code { margin: 0; padding: 10px; background: #0f172a; color: #e2e8f0; border-radius: 6px; white-space: pre-wrap; word-break: break-word; font-size: 12px; }
+
+button { font: inherit; padding: 6px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; }
+button:hover { background: #f8fafc; }
+button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+button.primary:hover { background: #1d4ed8; }
+
+.dlg-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.dlg-backdrop[hidden] { display: none; }
+.dlg { width: 560px; max-width: calc(100% - 24px); background: #fff; border-radius: 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); }
+.dlg-head { padding: 12px 16px; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+.dlg-body { padding: 16px; }
+.dlg-body label { display: block; font-weight: 600; margin-bottom: 6px; }
+.dlg-body textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+.dlg-foot { padding: 12px 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Same coloring for styled spans on the page (outside the editor) */
+[data-style] { border-bottom: 2px solid #64748b; }
+[data-style="institution"] { border-color: #2563eb; }
+[data-style="department"]  { border-color: #7c3aed; }
+[data-style="city"]        { border-color: #059669; }
+[data-style="country"]     { border-color: #d97706; }
