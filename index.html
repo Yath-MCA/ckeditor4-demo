@@ -3,16 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Affiliation Inline Style Editor - Demo</title>
+  <title>Affiliation Inline Style Editor - Demo v2</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="page">
-    <h1>Affiliation Inline Style Editor</h1>
-    <p class="muted">Click <b>Edit Affiliation</b>, select part of the text, then click Institution / Department / City / Country.</p>
+    <h1>Affiliation Inline Style Editor <span class="ver">v2</span></h1>
+    <p class="muted">Styles, single/multiple rules and required flags come from <code>config/affiliation-styles.json</code>, per client.</p>
 
     <section class="card">
-      <h2>Affiliation</h2>
+      <h2>1. Client config</h2>
+      <div class="row">
+        <label for="client_sel">Client</label>
+        <select id="client_sel">
+          <option value="lww">lww</option>
+          <option value="oup">oup</option>
+          <option value="brill">brill</option>
+          <option value="acs">acs</option>
+          <option value="plos">plos</option>
+          <option value="">(none - defaults)</option>
+          <option value="xyz">xyz (unknown - fallback test)</option>
+        </select>
+        <span id="cfg_note" class="muted small"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Test data</h2>
+      <div class="row wrap">
+        <button type="button" data-sample="full">Fully styled</button>
+        <button type="button" data-sample="plain">Plain text (required test)</button>
+        <button type="button" data-sample="dupcountry">Country twice (single test)</button>
+        <button type="button" data-sample="wrongorder">Wrong order</button>
+        <button type="button" data-sample="legacy">Legacy classes only</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Affiliation</h2>
       <div id="aff_view" class="aff-view"></div>
       <button id="btn_edit" type="button" class="primary">Edit Affiliation</button>
     </section>
@@ -20,6 +48,19 @@
     <section class="card">
       <h2>Saved HTML</h2>
       <pre id="aff_html" class="code"></pre>
+    </section>
+
+    <section class="card">
+      <h2>What to try</h2>
+      <ul class="tips">
+        <li><b>Replace:</b> with "Fully styled", select across <i>Anna University, Chennai</i> and click Country. A SweetAlert2 box lists what gets replaced, and the single-use Country moves.</li>
+        <li><b>Single style:</b> apply City when City already exists: you are asked to Move it. Brill has no City button (disabled), but existing City markup is kept.</li>
+        <li><b>Toggle off:</b> select text already in a style and click the same style again.</li>
+        <li><b>Caret in a style:</b> click inside a styled element, then a different style button: the whole element is used.</li>
+        <li><b>Required / order / single warnings:</b> use "Plain text", "Country twice" or "Wrong order", then Update.</li>
+        <li><b>Shortcuts:</b> Alt+1 to Alt+4. <b>Alt+click</b> selects a whole styled element. Ctrl+Z undoes a replace in one step.</li>
+        <li><b>Clients:</b> OUP makes Department single-use, ACS uses class <code>aff-country</code> for country.</li>
+      </ul>
     </section>
   </main>
 
@@ -31,7 +72,7 @@
         <label for="aff_active_editor">Affiliation text</label>
         <!-- Original field. The component hides it and keeps it in sync. -->
         <textarea id="aff_active_editor" rows="3"></textarea>
-        <p class="muted small">Tip: select text, then pick a style. Pick the same style again to remove it.</p>
+        <p class="muted small">Select text, then pick a style. Pick the same style again to remove it.</p>
       </div>
       <div class="dlg-foot">
         <button id="btn_cancel" type="button">Cancel</button>
@@ -41,6 +82,9 @@
   </div>
 
   <script src="vendor/ckeditor4/ckeditor.js"></script>
+  <script src="vendor/sweetalert2/sweetalert2.all.min.js"></script>
+  <!-- Mirror of the JSON, only needed when the page is opened from file:// (fetch is blocked there) -->
+  <script src="config/affiliation-styles.js"></script>
   <script src="js/AffiliationInlineEditorCK4.js"></script>
   <script src="js/demo.js"></script>
 </body>
